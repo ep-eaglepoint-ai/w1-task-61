@@ -1,0 +1,9 @@
+[
+  {
+    "payment_reference": "WX-UNMATCHED-001",
+    "amount_minor": 19440,
+    "currency": "USD",
+    "posted_at": "2026-04-01T10:00:00Z",
+    "raw_description": "Imported row"
+  }
+]

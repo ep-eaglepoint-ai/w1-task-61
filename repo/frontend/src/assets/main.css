@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f3ebde;
+  --color-background-alt: #d9ece5;
+  --color-surface: rgba(255, 252, 247, 0.82);
+  --color-foreground: #162b43;
+  --color-foreground-soft: #52667a;
+  --color-foreground-muted: #718195;
+  --color-primary: #1b4c78;
+  --color-primary-strong: #113b60;
+  --color-accent-soft: #d8f0eb;
+  --color-accent-strong: #206c68;
+  --color-outline: rgba(21, 45, 72, 0.12);
+  --color-ring: rgba(27, 76, 120, 0.42);
+  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+:root {
+  color-scheme: light;
+  --background: var(--color-background);
+  --background-alt: var(--color-background-alt);
+  --surface: var(--color-surface);
+  --foreground: var(--color-foreground);
+  --foreground-soft: var(--color-foreground-soft);
+  --foreground-muted: var(--color-foreground-muted);
+  --primary: var(--color-primary);
+  --primary-strong: var(--color-primary-strong);
+  --accent-soft: var(--color-accent-soft);
+  --accent-strong: var(--color-accent-strong);
+  --outline: var(--color-outline);
+  --ring: var(--color-ring);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 33%),
+    linear-gradient(180deg, var(--background), var(--background-alt));
+  color: var(--foreground);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  background: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "leaseops-inventory-suite",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @leaseops/backend build && pnpm --filter @leaseops/frontend build",
+    "typecheck": "pnpm --filter @leaseops/shared typecheck && pnpm --filter @leaseops/backend typecheck && pnpm --filter @leaseops/frontend typecheck",
+    "test": "pnpm --filter @leaseops/backend test && pnpm --filter @leaseops/frontend test",
+    "test:e2e": "docker compose down -v --remove-orphans && docker compose up -d --build --remove-orphans && PLAYWRIGHT_ADMIN_USERNAME=\"$(docker compose exec -T backend printenv BOOTSTRAP_ADMIN_USERNAME | tr -d '\r')\" PLAYWRIGHT_ADMIN_PASSWORD=\"$(docker compose exec -T backend printenv BOOTSTRAP_ADMIN_PASSWORD | tr -d '\r')\" playwright test",
+    "verify": "pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build",
+    "dev:backend": "pnpm --filter @leaseops/backend dev",
+    "dev:frontend": "pnpm --filter @leaseops/frontend dev",
+    "db:migrate": "pnpm --filter @leaseops/backend migrate",
+    "db:seed": "pnpm --filter @leaseops/backend seed",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down -v"
+  }
+}

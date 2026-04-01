@@ -1,0 +1,22 @@
+{
+  "name": "@leaseops/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./billing": "./src/billing.ts",
+    "./common": "./src/common.ts",
+    "./governance": "./src/governance.ts",
+    "./inventory": "./src/inventory.ts",
+    "./operations": "./src/operations.ts",
+    "./orders": "./src/orders.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  }
+}
